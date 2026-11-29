@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Box the Prefix sub-</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#fbf6ee; --card:#ffffff; --fg:#2b2a33; --muted:#6b6878; --line:#e6dccb;
+  --accent:#2f7d6d; --accent-ink:#ffffff; --vowel:#d9480f; --pick:#fff2c2; --box:#2f7d6d; --bad:#b4476b; --bad-bg:#fbe4ec;
+  --shadow:0 6px 24px rgba(60,40,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1a22; --card:#26252f; --fg:#f2eee6; --muted:#a8a4b5; --line:#3a3948;
+    --accent:#6cc3b0; --accent-ink:#10231f; --vowel:#ff9a5c; --pick:#5a4a14; --box:#6cc3b0; --bad:#f19ab8; --bad-bg:#44222f;
+    --shadow:0 6px 24px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1a22; --card:#26252f; --fg:#f2eee6; --muted:#a8a4b5; --line:#3a3948;
+  --accent:#6cc3b0; --accent-ink:#10231f; --vowel:#ff9a5c; --pick:#5a4a14; --box:#6cc3b0; --bad:#f19ab8; --bad-bg:#44222f;
+  --shadow:0 6px 24px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:"Nunito",system-ui,sans-serif;font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.7rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px}
+.steps{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.dot{width:34px;height:8px;border-radius:6px;background:var(--line)}
+.dot.on{background:var(--accent)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px 14px;text-align:center;min-height:300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.prompt{font-weight:800;font-size:1.15rem;min-height:1.5em}
+.word{display:flex;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:600;font-size:clamp(2.6rem,13vw,5.6rem);line-height:1.1;position:relative;min-width:0}
+.tile{border:0;background:transparent;font:inherit;color:inherit;padding:4px .04em;margin:0;cursor:pointer;border-radius:10px;position:relative}
+.tile.v{color:var(--vowel)}
+.tile.pick{background:var(--pick)}
+.tile.boxed{background:transparent}
+.tile.boxed::before{content:"";position:absolute;inset:-4px -1px;border:5px solid var(--box);border-radius:12px;pointer-events:none;border-left-width:0;border-right-width:0}
+.tile.boxed.first::before{border-left-width:5px;border-top-left-radius:14px;border-bottom-left-radius:14px}
+.tile.boxed.last::before{border-right-width:5px;border-top-right-radius:14px;border-bottom-right-radius:14px}
+.msg{min-height:3.2em;font-size:1.05rem;max-width:560px}
+.msg.good{color:var(--accent);font-weight:800}
+.msg.try{color:var(--bad);font-weight:800}
+.meaning{display:none;background:var(--pick);border-radius:14px;padding:8px 16px;font-weight:800}
+.meaning.on{display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btn{border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:12px;padding:10px 18px;font:800 1rem "Nunito",sans-serif;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.pair{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.choice{border:3px solid var(--line);background:var(--card);color:var(--fg);border-radius:18px;padding:10px 26px;font:600 clamp(2.2rem,10vw,4rem) "Fredoka",sans-serif;cursor:pointer}
+.choice.right{border-color:var(--box);background:var(--pick)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.recap{display:grid;gap:8px;width:100%;max-width:520px;text-align:left}
+.recap div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700}
+.recap b{color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <h1>Box the Prefix: sub-</h1>
+  <p class="sub">We always box a prefix because it carries the meaning. Tap the letters to pick the part you want to box, then press Box it.</p>
+  <div class="steps" id="steps"></div>
+  <div class="stage">
+    <div class="prompt" id="prompt"></div>
+    <div id="area"></div>
+    <div class="meaning" id="meaning">sub- means under or below</div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="controls">
+    <button class="btn" id="clear">Clear</button>
+    <button class="btn primary" id="check">Box it</button>
+    <button class="btn primary" id="next" style="display:none">Next</button>
+  </div>
+</div>
+
+<script>
+const VOW=new Set("aeiou");
+const STEPS=[
+ {type:"box",word:"subset",ask:"Which part means under? Box it.",done:"Yes! sub- is the prefix. A subset is a small group under the big group."},
+ {type:"box",word:"subplot",ask:"Find the prefix and box it.",done:"Yes! A subplot is a story under the main story."},
+ {type:"box",word:"subtext",ask:"Find the prefix and box it.",done:"Yes! Subtext is the meaning underneath what is said."},
+ {type:"pair",ask:"Which word says /sub/ and has the prefix that means under?",a:"sub",b:"stub",right:"sub",done:"Right! There is no t in sub. The prefix is just s-u-b. Stub is a different word with a t."},
+ {type:"recap"}
+];
+let n=0,picked=new Set(),solved=false;
+const $=id=>document.getElementById(id);
+function renderSteps(){
+  $("steps").innerHTML=STEPS.map((_,k)=>'<div class="dot'+(k<=n?' on':'')+'"></div>').join("");
+}
+function load(){
+  const st=STEPS[n];picked=new Set();solved=false;
+  renderSteps();$("msg").textContent="";$("msg").className="msg";$("meaning").classList.remove("on");
+  $("next").style.display="none";$("check").style.display="";$("clear").style.display="";
+  const area=$("area");area.innerHTML="";
+  if(st.type==="box"){
+    $("prompt").textContent=st.ask;
+    const w=document.createElement("div");w.className="word";
+    [...st.word].forEach((ch,k)=>{
+      const b=document.createElement("button");b.className="tile"+(VOW.has(ch)?" v":"");b.textContent=ch;b.setAttribute("aria-label","letter "+ch);
+      b.onclick=()=>{if(solved)return;picked.has(k)?picked.delete(k):picked.add(k);b.classList.toggle("pick");$("msg").textContent="";$("msg").className="msg"};
+      w.appendChild(b);
+    });
+    area.appendChild(w);
+  }else if(st.type==="pair"){
+    $("prompt").textContent=st.ask;
+    $("check").style.display="none";$("clear").style.display="none";
+    const p=document.createElement("div");p.className="pair";
+    [st.a,st.b].forEach(x=>{
+      const b=document.createElement("button");b.className="choice";b.innerHTML=[...x].map(c=>VOW.has(c)?'<span style="color:var(--vowel)">'+c+'</span>':c).join("");
+      b.onclick=()=>{
+        if(solved)return;
+        if(x===st.right){b.classList.add("right");solved=true;$("msg").textContent=st.done;$("msg").className="msg good";$("meaning").classList.add("on");$("next").style.display=""}
+        else{b.classList.add("wrong");$("msg").textContent="Look again. Which one has no t?";$("msg").className="msg try"}
+      };
+      p.appendChild(b);
+    });
+    area.appendChild(p);
+  }else{
+    $("prompt").textContent="sub- = under, below";
+    $("check").style.display="none";$("clear").style.display="none";
+    $("meaning").classList.add("on");
+    area.innerHTML='<div class="recap"><div><b>sub</b> | set &nbsp; a group under a bigger group</div><div><b>sub</b> | plot &nbsp; a story under the main story</div><div><b>sub</b> | text &nbsp; the meaning underneath</div></div>';
+    $("msg").textContent="Say it with me: sub means under.";
+  }
+}
+$("clear").onclick=()=>{if(solved)return;picked.clear();document.querySelectorAll(".tile").forEach(t=>t.classList.remove("pick"));$("msg").textContent="";$("msg").className="msg"};
+$("check").onclick=()=>{
+  const st=STEPS[n];if(solved||st.type!=="box")return;
+  const sel=[...picked].sort((a,b)=>a-b);
+  if(sel.length===0){$("msg").textContent="Tap the letters of the prefix first.";$("msg").className="msg try";return}
+  if(sel.join()==="0,1,2"){
+    solved=true;
+    document.querySelectorAll(".tile").forEach((t,k)=>{t.classList.remove("pick");if(k<3){t.classList.add("boxed");if(k===0)t.classList.add("first");if(k===2)t.classList.add("last")}});
+    $("msg").textContent=st.done;$("msg").className="msg good";$("meaning").classList.add("on");$("next").style.display="";
+  }else if(sel.length>3||sel[0]!==0){
+    $("msg").textContent="Not quite. A prefix goes at the beginning. Which letters at the front say /sub/?";$("msg").className="msg try";
+  }else{
+    $("msg").textContent="Close! Say the sound at the front of the word: /sub/. Which letters is that?";$("msg").className="msg try";
+  }
+};
+$("next").onclick=()=>{if(n<STEPS.length-1){n++;load()}else{n=0;load()}};
+load();
+</script>
+
+</body></html>
