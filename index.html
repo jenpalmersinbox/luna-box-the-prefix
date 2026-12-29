@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Box the Prefix sub-</title>
+<title>Box the Vowel Team ea</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Fredoka:wght@500;600&display=swap">
 <style>
@@ -59,13 +59,13 @@ h1{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.7rem;margin:0 0 
 </style>
 
 <div class="wrap">
-  <h1>Box the Prefix: sub-</h1>
-  <p class="sub">We always box a prefix because it carries the meaning. Tap the letters to pick the part you want to box, then press Box it.</p>
+  <h1>Box the Vowel Team: ea</h1>
+  <p class="sub">We always box a vowel team. Tap the two letters that work together, then press Box it.</p>
   <div class="steps" id="steps"></div>
   <div class="stage">
     <div class="prompt" id="prompt"></div>
     <div id="area"></div>
-    <div class="meaning" id="meaning">sub- means under or below</div>
+    <div class="meaning" id="meaning">ea can say short e, like bread</div>
     <div class="msg" id="msg"></div>
   </div>
   <div class="controls">
@@ -78,10 +78,12 @@ h1{font-family:"Fredoka",sans-serif;font-weight:600;font-size:1.7rem;margin:0 0 
 <script>
 const VOW=new Set("aeiou");
 const STEPS=[
- {type:"box",word:"subset",ask:"Which part means under? Box it.",done:"Yes! sub- is the prefix. A subset is a small group under the big group."},
- {type:"box",word:"subplot",ask:"Find the prefix and box it.",done:"Yes! A subplot is a story under the main story."},
- {type:"box",word:"subtext",ask:"Find the prefix and box it.",done:"Yes! Subtext is the meaning underneath what is said."},
- {type:"pair",ask:"Which word says /sub/ and has the prefix that means under?",a:"sub",b:"stub",right:"sub",done:"Right! There is no t in sub. The prefix is just s-u-b. Stub is a different word with a t."},
+ {type:"box",word:"bread",box:[2,3],ask:"Find the vowel team and box it. Does it say long e or short e?",done:"Yes! ea is the vowel team. In bread it says short e."},
+ {type:"box",word:"head",box:[1,2],ask:"Find the vowel team and box it.",done:"Yes! ea says short e in head."},
+ {type:"box",word:"deaf",box:[1,2],ask:"Find the vowel team and box it.",done:"Yes! ea says short e in deaf."},
+ {type:"box",word:"sweat",box:[2,3],ask:"Find the vowel team and box it.",done:"Yes! ea says short e in sweat."},
+ {type:"box",word:"spread",box:[3,4],ask:"Find the vowel team and box it.",done:"Yes! ea says short e in spread."},
+ {type:"pair",ask:"Which word says /hed/ with ea saying short e?",a:"head",b:"heat",right:"head",done:"Right! Head has short e. In heat, ea says long e."},
  {type:"recap"}
 ];
 let n=0,picked=new Set(),solved=false;
@@ -112,32 +114,33 @@ function load(){
       b.onclick=()=>{
         if(solved)return;
         if(x===st.right){b.classList.add("right");solved=true;$("msg").textContent=st.done;$("msg").className="msg good";$("meaning").classList.add("on");$("next").style.display=""}
-        else{b.classList.add("wrong");$("msg").textContent="Look again. Which one has no t?";$("msg").className="msg try"}
+        else{b.classList.add("wrong");$("msg").textContent="Look again. Say each word. Which one has short e like bread?";$("msg").className="msg try"}
       };
       p.appendChild(b);
     });
     area.appendChild(p);
   }else{
-    $("prompt").textContent="sub- = under, below";
+    $("prompt").textContent="ea can say short e";
     $("check").style.display="none";$("clear").style.display="none";
     $("meaning").classList.add("on");
-    area.innerHTML='<div class="recap"><div><b>sub</b> | set &nbsp; a group under a bigger group</div><div><b>sub</b> | plot &nbsp; a story under the main story</div><div><b>sub</b> | text &nbsp; the meaning underneath</div></div>';
-    $("msg").textContent="Say it with me: sub means under.";
+    area.innerHTML='<div class="recap"><div>br<b>ea</b>d</div><div>h<b>ea</b>d</div><div>d<b>ea</b>f</div><div>sw<b>ea</b>t</div><div>spr<b>ea</b>d</div></div>';
+    $("msg").textContent="Say it with me: ea can say short e, like bread.";
   }
 }
 $("clear").onclick=()=>{if(solved)return;picked.clear();document.querySelectorAll(".tile").forEach(t=>t.classList.remove("pick"));$("msg").textContent="";$("msg").className="msg"};
 $("check").onclick=()=>{
   const st=STEPS[n];if(solved||st.type!=="box")return;
   const sel=[...picked].sort((a,b)=>a-b);
-  if(sel.length===0){$("msg").textContent="Tap the letters of the prefix first.";$("msg").className="msg try";return}
-  if(sel.join()==="0,1,2"){
+  if(sel.length===0){$("msg").textContent="Tap the letters of the vowel team first.";$("msg").className="msg try";return}
+  const [a,b]=st.box;
+  if(sel.join()===a+","+b){
     solved=true;
-    document.querySelectorAll(".tile").forEach((t,k)=>{t.classList.remove("pick");if(k<3){t.classList.add("boxed");if(k===0)t.classList.add("first");if(k===2)t.classList.add("last")}});
+    document.querySelectorAll(".tile").forEach((t,k)=>{t.classList.remove("pick");if(k>=a&&k<=b){t.classList.add("boxed");if(k===a)t.classList.add("first");if(k===b)t.classList.add("last")}});
     $("msg").textContent=st.done;$("msg").className="msg good";$("meaning").classList.add("on");$("next").style.display="";
-  }else if(sel.length>3||sel[0]!==0){
-    $("msg").textContent="Not quite. A prefix goes at the beginning. Which letters at the front say /sub/?";$("msg").className="msg try";
+  }else if(sel.length>2){
+    $("msg").textContent="Not quite. A vowel team is just two vowels that sit side by side and work together.";$("msg").className="msg try";
   }else{
-    $("msg").textContent="Close! Say the sound at the front of the word: /sub/. Which letters is that?";$("msg").className="msg try";
+    $("msg").textContent="Close! Look for the two vowels next to each other. Which two letters are they?";$("msg").className="msg try";
   }
 };
 $("next").onclick=()=>{if(n<STEPS.length-1){n++;load()}else{n=0;load()}};
